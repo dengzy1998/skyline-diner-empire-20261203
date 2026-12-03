@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyline Diner Empire — a food-court tycoon</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="hud">
+  <div class="logo">🍜 SKYLINE <span>DINER EMPIRE</span></div>
+  <div class="hud-item"><label>Cash</label><b id="hud-money">$50,000</b></div>
+  <div class="hud-item"><label>Day</label><b id="hud-day">Day 1 · Mon</b></div>
+  <div class="hud-item"><label>Time</label><b id="hud-clock">08:00</b></div>
+  <div class="hud-item"><label>Reputation</label><b id="hud-rep">★ 0 · Rep 62</b></div>
+  <div class="hud-item"><label>Stars</label><b id="hud-stars">☆☆☆</b></div>
+  <div class="hud-item"><label>Guests</label><b id="hud-guests">👥 0 in house</b></div>
+  <div class="hud-item"><label>Stock</label><b id="hud-stock">📦 Stock OK</b></div>
+  <div class="hud-item"><label>Goal</label><b id="hud-goal">Goal: $0 / $500,000 profit</b></div>
+  <div class="hud-item"><label>Today</label><b id="hud-profit">Today: $0</b></div>
+  <div class="hud-controls">
+    <button class="btn sm" data-action="pause" title="Space">⏸ Pause</button>
+    <button class="btn sm" data-action="speed" data-id="1">1×</button>
+    <button class="btn sm" data-action="speed" data-id="2">2×</button>
+    <button class="btn sm" data-action="speed" data-id="3">3×</button>
+    <button class="btn sm" id="demo-btn">▶ Demo</button>
+  </div>
+</header>
+
+<div id="layout">
+  <nav id="side-nav">
+    <button data-action="panel" data-panel="build" data-id="build">🏗️<span>Build</span><small>1</small></button>
+    <button data-action="panel" data-panel="menu" data-id="menu">🍽️<span>Menu</span><small>2</small></button>
+    <button data-action="panel" data-panel="staff" data-id="staff">🧑‍🤝‍🧑<span>Staff</span><small>3</small></button>
+    <button data-action="panel" data-panel="finance" data-id="finance">💰<span>Finance</span><small>4</small></button>
+    <button data-action="panel" data-panel="events" data-id="events">🌦️<span>Events</span><small>5</small></button>
+    <button data-action="panel" data-panel="guide" data-id="guide">📖<span>Guide</span><small>6</small></button>
+  </nav>
+
+  <main id="stage">
+    <canvas id="floor" width="760" height="568"></canvas>
+    <div id="toasts"></div>
+  </main>
+
+  <aside id="panel" aria-label="Tool panel"></aside>
+</div>
+
+<footer id="ledger-strip"></footer>
+
+<div id="title-screen">
+  <div class="title-card">
+    <div class="title-eyebrow">A FOOD-COURT TYCOON · ORIGINAL GAME</div>
+    <h1>🍜 SKYLINE<br>DINER EMPIRE</h1>
+    <p class="title-sub">Eighteen empty plots. Five venues. One street that never stops eating.<br>
+    Build noodle stalls, bakeries, coffee bars, steakhouses and dessert parlours —<br>
+    price the menu, stock the shelves, hire the crew, and chase the stars.</p>
+    <div class="title-goals">
+      <div>🏆 <b>WIN</b><br>3 stars + $500,000 profit</div>
+      <div>💀 <b>LOSE</b><br>Bankruptcy or reputation 0</div>
+      <div>🎉 <b>WATCH OUT</b><br>Festivals every 7th day</div>
+    </div>
+    <button class="btn big" data-action="start">▶ OPEN THE FOOD COURT</button>
+    <button class="btn big ghost" data-action="demo">▶ WATCH THE DEMO EMPIRE</button>
+    <p class="title-keys">Keyboard: 1–6 panels · Space pause · +/− speed · Esc clear · Click a plot to build</p>
+  </div>
+</div>
+
+<div id="end-screen" style="display:none">
+  <div class="title-card">
+    <h1 id="end-title">🏆 SKYLINE LEGEND!</h1>
+    <p class="title-sub" id="end-body"></p>
+    <p class="title-keys" id="end-stats"></p>
+    <button class="btn big" data-action="restart">↻ PLAY AGAIN</button>
+  </div>
+</div>
+
+<script type="module" src="data-venues.js"></script>
+<script type="module" src="state.js"></script>
+<script type="module" src="economy.js"></script>
+<script type="module" src="staff.js"></script>
+<script type="module" src="customers.js"></script>
+<script type="module" src="render-floor.js"></script>
+<script type="module" src="render-panels.js"></script>
+<script type="module" src="input.js"></script>
+<script type="module" src="demo-autopilot.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
